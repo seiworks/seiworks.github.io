@@ -60,7 +60,7 @@ node --input-type=module --check < calcloan/js/adjustment.js
 單元測試：
 
 ```bash
-node --test calcloan/js/adjustment.test.mjs
+node --test calcloan/js/*.test.mjs
 ```
 
 人工檢查至少包含：

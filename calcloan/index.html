@@ -123,6 +123,8 @@
                             <th scope="col">銀行／方案</th>
                             <th scope="col">成數</th>
                             <th scope="col">自備款</th>
+                            <th scope="col">新青安<br>第 1–3 年月付</th>
+                            <th scope="col">新青安<br>完全退場後月付</th>
                             <th scope="col">初期月付</th>
                             <th scope="col">寬限後月付</th>
                             <th scope="col">最高月付</th>
@@ -135,7 +137,7 @@
             </div>
 
             <div id="loan-breakdown" class="mortgage-breakdown" aria-live="polite"></div>
-            <p class="mortgage-disclaimer">本工具採固定利率、本息平均攤還估算；寬限期內只繳利息。未計入開辦費、帳管費、保險、提前清償違約金、利率調整與銀行實際核貸條件，結果僅供對保比較。</p>
+            <p class="mortgage-disclaimer">新青安依逐年退場利率估算，每次利率改變時以剩餘本金與剩餘期數重算月付；一般房貸採固定利率。兩者皆為本息平均攤還，寬限期內只繳利息。新青安預設利率依據 2026/12 郵局升息後，實際以承貸銀行公告為準。未計入開辦費、帳管費、保險、提前清償違約金、未來利率再調整與銀行實際核貸條件，結果僅供對保比較。</p>
         </section>
     </main>
 
@@ -162,7 +164,7 @@
                 <label class="mortgage-field"><span>其他一次性費用</span><span class="mortgage-input-unit"><input class="other-fee" type="number" min="0" step="1000" value="0" required><b>元</b></span></label>
             </div>
             <div class="mortgage-offer__loans">
-                <fieldset>
+                <fieldset class="mortgage-offer__qingan">
                     <legend>新青安</legend>
                     <label class="mortgage-field"><span>年限</span><span class="mortgage-input-unit"><input
                                 class="qingan-years" type="number" min="1" max="40" value="40"
@@ -170,9 +172,13 @@
                     <label class="mortgage-field"><span>寬限期</span><span class="mortgage-input-unit"><input
                                 class="qingan-grace" type="number" min="0" max="5" value="5"
                                 required><b>年</b></span></label>
-                    <label class="mortgage-field"><span>利率</span><span class="mortgage-input-unit"><input
-                                class="qingan-rate" type="number" min="0" max="20" step="0.001" value="1.775"
+                    <label class="mortgage-field"><span>前 3 年優惠利率</span><span class="mortgage-input-unit"><input
+                                class="qingan-intro-rate" type="number" min="0" max="20" step="0.001" value="1.9"
                                 required><b>%</b></span></label>
+                    <label class="mortgage-field"><span>完全退場後利率</span><span class="mortgage-input-unit"><input
+                                class="qingan-final-rate" type="number" min="0" max="20" step="0.001" value="2.4"
+                                required><b>%</b></span></label>
+                    <p class="mortgage-offer__rate-note">第 4、5、6 年依序為優惠利率加 0.125%、0.25%、0.375%（不超過退場後利率），第 7 年起採退場後利率。預設利率依據 2026/12 郵局升息後，實際以承貸銀行公告為準。</p>
                 </fieldset>
                 <fieldset>
                     <legend>一般房貸</legend>

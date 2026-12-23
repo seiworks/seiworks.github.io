@@ -356,6 +356,18 @@ input[type="checkbox"] {
     background: var(--surface);
 }
 
+.mortgage-offer__loans .mortgage-offer__qingan {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mortgage-offer__rate-note {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.6;
+}
+
 .mortgage-offer__loans legend {
     padding: 0 7px;
     color: var(--blue);

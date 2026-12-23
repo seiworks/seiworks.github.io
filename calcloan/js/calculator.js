@@ -9,20 +9,39 @@
         return principal * monthlyRate * factor / (factor - 1);
     }
 
-    function buildLoanSchedule(principal, annualRate, years, graceYears) {
+    const QINGAN_INTRO_YEARS = 3;
+    const QINGAN_STEP_RATES = [0.125, 0.25, 0.375];
+    const QINGAN_FULL_RATE_MONTH = (QINGAN_INTRO_YEARS + QINGAN_STEP_RATES.length) * 12;
+
+    // 回傳第 1 年起的逐年利率，最後一項沿用至貸款結束。過渡期利率不超過完全退場後利率。
+    function buildQinganRates(introRate, finalRate) {
+        const stepRates = QINGAN_STEP_RATES.map((step) => (
+            Math.min(Number((introRate + step).toFixed(6)), finalRate)
+        ));
+        return [...Array(QINGAN_INTRO_YEARS).fill(introRate), ...stepRates, finalRate];
+    }
+
+    // rateInput 可為單一年利率，或逐年利率陣列（超出長度的年份沿用最後一項）。
+    function buildLoanSchedule(principal, rateInput, years, graceYears) {
+        const yearlyRates = Array.isArray(rateInput) ? rateInput : [rateInput];
         const totalMonths = Math.round(years * 12);
         const graceMonths = Math.min(Math.round(graceYears * 12), totalMonths - 1);
-        const repaymentMonths = totalMonths - graceMonths;
-        const interestOnlyPayment = principal * annualRate / 100 / 12;
-        const amortizedPayment = monthlyPayment(principal, annualRate, repaymentMonths);
         const schedule = [];
         const interestSchedule = [];
         const balanceSchedule = [];
         let balance = principal;
+        let amortizedPayment = 0;
+        let previousRate = null;
 
         for (let month = 0; month < totalMonths; month += 1) {
+            const annualRate = yearlyRates[Math.min(Math.floor(month / 12), yearlyRates.length - 1)];
             const interest = balance * annualRate / 100 / 12;
-            const payment = month < graceMonths ? interestOnlyPayment : amortizedPayment;
+            // 寬限期結束或利率改變時，以剩餘本金與剩餘期數重算月付。
+            if (month === graceMonths || (month > graceMonths && annualRate !== previousRate)) {
+                amortizedPayment = monthlyPayment(balance, annualRate, totalMonths - month);
+            }
+            const payment = month < graceMonths ? interest : amortizedPayment;
+            previousRate = annualRate;
             if (month >= graceMonths) balance = Math.max(0, balance - (payment - interest));
             schedule.push(payment);
             interestSchedule.push(interest);
@@ -31,13 +50,23 @@
 
         return {
             principal,
-            annualRate,
+            yearlyRates,
             years,
             graceYears,
             schedule,
             interestSchedule,
             balanceSchedule,
             totalInterest: interestSchedule.reduce((sum, interest) => sum + interest, 0)
+        };
+    }
+
+    // 寬限期若在前 3 年內結束，introStart 與 introEnd 會不同；貸款未滿 7 年時沒有退場後月付。
+    function getQinganPayments(loan) {
+        const introMonths = Math.min(QINGAN_INTRO_YEARS * 12, loan.schedule.length);
+        return {
+            introStart: loan.schedule[0],
+            introEnd: loan.schedule[introMonths - 1],
+            final: loan.schedule[QINGAN_FULL_RATE_MONTH] ?? null
         };
     }
 
@@ -85,10 +114,13 @@
         const standardPrincipal = totalLoan - qinganPrincipal;
 
         if (qinganPrincipal > 0) {
-            loans.push({
-                name: '新青安',
-                ...buildLoanSchedule(qinganPrincipal, qingan.rate, qingan.years, qingan.grace)
-            });
+            const qinganLoan = buildLoanSchedule(
+                qinganPrincipal,
+                buildQinganRates(qingan.introRate, qingan.finalRate),
+                qingan.years,
+                qingan.grace
+            );
+            loans.push({ name: '新青安', ...qinganLoan, qinganPayments: getQinganPayments(qinganLoan) });
         }
         if (standardPrincipal > 0) {
             loans.push({
@@ -129,7 +161,7 @@
     }
 
     if (typeof module !== 'undefined' && module.exports) {
-        module.exports = { monthlyPayment, buildLoanSchedule, combineLoans, buildMonthlyDetails, createScenario, rankScenarios };
+        module.exports = { monthlyPayment, buildQinganRates, buildLoanSchedule, combineLoans, buildMonthlyDetails, createScenario, rankScenarios };
     }
 
     if (typeof document === 'undefined') return;
@@ -207,7 +239,8 @@
             ltv: '0.8',
             'qingan-years': 40,
             'qingan-grace': 5,
-            'qingan-rate': 1.775,
+            'qingan-intro-rate': 1.9,
+            'qingan-final-rate': 2.4,
             'standard-years': 40,
             'standard-grace': 0,
             'standard-rate': 2.5
@@ -263,7 +296,7 @@
             totalCost: '比較整段貸款產生的全部利息，加上銀行相關費用。',
             postGracePayment: '比較寬限期結束、開始償還本金後，每個月需要繳多少。',
             peakPayment: '比較整段貸款期間，各方案可能出現的最高單月繳款。',
-            paymentJump: '比較寬限期結束前後，月付金額一次增加多少。',
+            paymentJump: '比較寬限期結束後的月付，比第 1 個月增加多少（含期間利率調升）。',
             fiveYearCost: '適合短期可能換屋或轉貸，只比較前 5 年利息與銀行費用。'
         }[objectiveSelect.value];
     }
@@ -277,6 +310,27 @@
         return ['postGracePayment', 'peakPayment', 'paymentJump'].includes(objective)
             ? money(value)
             : wan(value);
+    }
+
+    function introPaymentDisplay(payments) {
+        if (Math.abs(payments.introStart - payments.introEnd) < 0.5) return money(payments.introStart);
+        return `${money(payments.introStart)} → ${money(payments.introEnd)}`;
+    }
+
+    function finalPaymentDisplay(payments) {
+        return payments.final === null ? '未滿 7 年' : money(payments.final);
+    }
+
+    function loanConditionRows(loan) {
+        const { yearlyRates: rates, qinganPayments: payments } = loan;
+        if (!payments) {
+            return `<p><span>條件</span><strong>${loan.years} 年／寬限 ${loan.graceYears} 年／${rates[0]}%</strong></p>`;
+        }
+        return `
+                            <p><span>條件</span><strong>${loan.years} 年／寬限 ${loan.graceYears} 年</strong></p>
+                            <p><span>第 1–3 年月付（${rates[0]}%）</span><strong>${introPaymentDisplay(payments)}</strong></p>
+                            <p><span>第 4／5／6 年利率</span><strong>${rates.slice(3, 6).map((rate) => `${rate}%`).join('／')}</strong></p>
+                            <p><span>完全退場後月付（第 7 年起 ${rates[6]}%）</span><strong>${finalPaymentDisplay(payments)}</strong></p>`;
     }
 
     function render(scenarios, objective, housePrice) {
@@ -300,11 +354,14 @@
             const composition = scenario.loans.map((loan) => `${loan.name} ${wan(loan.principal)}`).join('＋');
             const tied = Math.abs(metricValue(scenario, objective) - bestValue) < 1;
             const scenarioName = escapeHtml(scenario.name);
+            const qinganPayments = scenario.loans.find((loan) => loan.qinganPayments)?.qinganPayments;
             return `
                 <tr class="${tied ? 'is-best' : ''}" data-scenario="${scenario.id}">
                     <td><button type="button" class="mortgage-row-button" data-scenario="${scenario.id}">${scenario.id === best.id ? '<b>最佳</b>' : ''}${scenarioName}</button></td>
                     <td>${scenario.ltv * 100}%</td>
                     <td>${wan(scenario.cash)}</td>
+                    <td>${qinganPayments ? introPaymentDisplay(qinganPayments) : '—'}</td>
+                    <td>${qinganPayments ? finalPaymentDisplay(qinganPayments) : '—'}</td>
                     <td>${money(scenario.initialPayment)}</td>
                     <td>${money(scenario.postGracePayment)}</td>
                     <td>${money(scenario.peakPayment)}</td>
@@ -334,7 +391,7 @@
                         <article>
                             <h3>${loan.name}</h3>
                             <p><span>本金</span><strong>${wan(loan.principal)}</strong></p>
-                            <p><span>條件</span><strong>${loan.years} 年／寬限 ${loan.graceYears} 年／${loan.annualRate}%</strong></p>
+                            ${loanConditionRows(loan)}
                             <p><span>個別總利息</span><strong>${wan(loan.totalInterest)}</strong></p>
                         </article>`).join('')}
                 </div>
@@ -377,7 +434,8 @@
                 limit: qinganLimit,
                 years: getPlainNumber('.qingan-years', offer),
                 grace: getPlainNumber('.qingan-grace', offer),
-                rate: getPlainNumber('.qingan-rate', offer)
+                introRate: getPlainNumber('.qingan-intro-rate', offer),
+                finalRate: getPlainNumber('.qingan-final-rate', offer)
             };
             const standard = {
                 years: getPlainNumber('.standard-years', offer),
@@ -387,6 +445,11 @@
 
             if (qingan.grace >= qingan.years || standard.grace >= standard.years) {
                 error.textContent = `${offer.querySelector('.offer-name').value}：寬限期必須短於貸款年限。`;
+                return;
+            }
+
+            if (qingan.finalRate < qingan.introRate) {
+                error.textContent = `${offer.querySelector('.offer-name').value}：完全退場後利率不可低於前 3 年優惠利率。`;
                 return;
             }
 
