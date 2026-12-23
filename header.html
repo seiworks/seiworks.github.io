@@ -1,24 +1,28 @@
 <header>
     <div class="container">
-        <nav class="navbar navbar__bg">
+        <nav class="navbar navbar__bg" aria-label="主要導覽">
             <div class="container">
-                <div class="w-50">
+                <div class="logo-box">
                     <a href="#" onclick="scrollToTop(); return false;">
                         <img src="images/logo_white.svg" alt="SeiWorks" class="logo">
                     </a>
                 </div>
-                <div class="w-50 link-icons">
-                    <a href="#aboutMe" title="aboutMe">
-                        <span class="mdi mdi-face-woman-profile link-icon"></span>
+                <div class="link-icons">
+                    <a href="#aboutMe" class="nav-link-item">
+                        <span class="mdi mdi-face-woman-profile link-icon" aria-hidden="true"></span>
+                        <span>關於</span>
                     </a>
-                    <a href="#now" title="近況">
-                        <span class="mdi mdi-compass-outline link-icon"></span>
+                    <a href="#now" class="nav-link-item">
+                        <span class="mdi mdi-compass-outline link-icon" aria-hidden="true"></span>
+                        <span>近況</span>
                     </a>
-                    <a href="#aboutMySkills" title="aboutMySkills">
-                        <span class="mdi mdi-text-box-check link-icon"></span>
+                    <a href="#aboutMySkills" class="nav-link-item">
+                        <span class="mdi mdi-text-box-check link-icon" aria-hidden="true"></span>
+                        <span>技能</span>
                     </a>
-                    <a href="#contact" title="contact">
-                        <span class="mdi mdi-email-edit link-icon"></span>
+                    <a href="#contact" class="nav-link-item">
+                        <span class="mdi mdi-email-edit link-icon" aria-hidden="true"></span>
+                        <span>聯絡</span>
                     </a>
                 </div>
             </div>

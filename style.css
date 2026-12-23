@@ -3,9 +3,9 @@
 
 :root {
     --color-ink: #24313f;
-    --color-muted: #667788;
+    --color-muted: #566677;
     --color-blue: #03579E;
-    --color-blue-gray: #5f7f9b;
+    --color-blue-gray: #4f6e89;
     --color-soft-blue: #dceaf5;
     --color-line: rgba(3, 87, 158, 0.16);
     --color-paper: #f8fbfd;
@@ -64,11 +64,19 @@ a {
     text-decoration: none;
 }
 
+a:focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 8px;
+    box-shadow: 0 0 0 3px #ffffff;
+}
+
 .section__title-box {
-    width: 280px;
+    width: fit-content;
+    min-width: 224px;
     display: flex;
     flex-direction: row;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
     position: relative;
 }
@@ -78,8 +86,8 @@ a {
     border-bottom: var(--color-blue) dotted 3px;
     position: absolute;
     bottom: 0;
-    right: 0;
-    width: 80%;
+    left: 0;
+    width: 100%;
 }
 
 .section__title {
@@ -100,13 +108,18 @@ a {
 }
 
 .logo {
-    width: 30%;
-    max-width: 250px;
+    width: clamp(144px, 13.5vw, 195px);
+}
+
+.logo-box a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 @media screen and (max-width: 768px) {
     .logo {
-        width: 50%;
+        width: clamp(80px, 22vw, 170px);
     }
 
 }
@@ -119,6 +132,12 @@ a {
     background-color: rgba(255, 255, 255, 0);
     z-index: 999;
     padding: 20px 10px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar__bg.is-scrolled {
+    background-color: rgba(248, 251, 253, 0.96);
+    box-shadow: 0 1px 0 var(--color-line);
 }
 
 .link-icons {
@@ -126,23 +145,40 @@ a {
     align-items: center;
     justify-content: flex-end;
     font-weight: 600;
-    gap: clamp(0.5rem, 2vw, 1rem);
+    gap: clamp(0px, 1.5vw, 1rem);
 }
 
-.link-icon {
-    font-size: 30px;
-    color: #FFFFFF;
-    transition: color 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+.nav-link-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 16px;
+    color: #ffffff;
+    text-shadow: 0 0 3px rgba(3, 39, 70, 0.9), 0 0 10px rgba(3, 39, 70, 0.7);
+    transition: color 0.3s ease, transform 0.3s ease;
 }
 
-.link-icon:hover {
-    opacity: 0.8;
+.is-scrolled .nav-link-item {
+    color: var(--color-blue);
+    text-shadow: none;
+}
+
+.nav-link-item:hover {
     transform: translateY(-2px);
 }
 
+.link-icon {
+    font-size: 24px;
+    line-height: 1;
+}
+
+/* 手機空間有限，只留文字，不讓人猜圖示 */
 @media screen and (max-width: 540px) {
     .link-icon {
-        font-size: 20px;
+        display: none;
     }
 }
 
@@ -151,7 +187,7 @@ a {
     margin-top: 50px;
     font-size: 0.8rem;
     text-align: center;
-    color: #999;
+    color: var(--color-muted);
     display: fixed;
     bottom: 0;
     height: 100px;
@@ -390,6 +426,9 @@ a {
 }
 
 .site-name {
+    display: inline;
+    margin: 0;
+    font-weight: 600;
     font-size: 46px;
     color: #ffffff;
     /* text-shadow: -3px 3px 2px rgba(255, 255, 255, 0.5);*/
@@ -444,6 +483,31 @@ a {
     margin-right: 1.3rem;
     display: flex;
     align-items: center;
+    color: #ffffff;
+    text-shadow: 0 0 3px rgba(3, 39, 70, 0.9), 0 0 10px rgba(3, 39, 70, 0.7);
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 1.5rem;
+    padding: 0.5rem 1.5rem;
+    color: #ffffff;
+    background: var(--color-blue);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.hero-cta:hover {
+    background: #02467f;
+}
+
+.hero-cta:active {
+    background: #123d63;
 }
 
 @media screen and (max-width: 540px) {
@@ -457,7 +521,7 @@ a {
     margin-right: 0.3rem;
     width: 15px;
     height: 2px;
-    background-color: var(--color-blue);
+    background-color: #ffffff;
     animation: move 6s linear infinite;
 }
 
@@ -493,7 +557,7 @@ a {
 
 @media screen and (max-width: 540px) {
     .title-highlight {
-        font-size: 30px;
+        font-size: min(30px, 7.6vw);
     }
 }
 
@@ -831,6 +895,7 @@ a {
 }
 
 .contact-section {
+    position: relative;
     padding: clamp(2.5rem, 6vw, 5rem);
     background: #123d63;
     border-radius: 8px;
@@ -840,7 +905,8 @@ a {
 .contact-section::before {
     content: "";
     position: absolute;
-    inset: 0;
+    /* 左右各多一倍寬，移動時邊緣不會露出 */
+    inset: 0 -100%;
     background:
         linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.12), transparent),
         linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
@@ -851,12 +917,12 @@ a {
 
 @keyframes contactShine {
     0% {
-        transform: translateX(-40%);
+        transform: translateX(-13%);
     }
 
     50%,
     100% {
-        transform: translateX(40%);
+        transform: translateX(13%);
     }
 }
 
@@ -908,6 +974,27 @@ a {
     .skills-grid {
         grid-template-columns: 1fr;
     }
+
+    /* 改為直向排列，不必橫向滑動就能看完 */
+    .timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline-item {
+        display: grid;
+        grid-template-columns: 40px minmax(0, 1fr);
+        min-height: auto;
+    }
+
+    .timeline-item span {
+        grid-row: 1 / 3;
+        margin-bottom: 0;
+        line-height: 24px;
+    }
+
+    .timeline-item p {
+        margin-bottom: 0;
+    }
 }
 
 @media screen and (max-width: 540px) {
@@ -932,8 +1019,8 @@ a {
         padding: 1.5rem;
     }
 
-    .timeline-item {
-        min-height: 230px;
+    .contact-note span {
+        font-size: 18px;
     }
 }
 
@@ -1128,5 +1215,24 @@ a {
         line-height: 12px;
         top: 63%;
         left: 100%;
+    }
+}
+
+/* 使用者設定減少動態效果時，停用動畫並直接顯示內容 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .title-highlight {
+        opacity: 1;
+    }
+
+    .float-up,
+    .firstView__container::before {
+        display: none;
     }
 }

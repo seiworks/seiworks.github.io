@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description"
         content="SeiWorks 專注於系統設計、網頁應用與 AI 協作，把模糊需求整理成能落地、能驗證、能長期使用的系統。">
     <!-- Bootstrap 5 CDN-->
@@ -24,7 +24,7 @@
     <div id="header"></div>
     <script>
         $(function () {
-            $('#header').load('header.html');
+            $('#header').load('header.html', updateHeaderState);
         });
     </script>
     <div class="container-fluid">
@@ -51,7 +51,7 @@
                             <span class="mdi mdi-human-greeting jump-emoji">
                                 <span class="shadow-circle"></span>
                             </span>
-                            <span class="site-name">SeiWorks</span><br>
+                            <h1 class="site-name">SeiWorks</h1><br>
                             <span class="site-slogan">Say your works, <br class="br__sp">and let them be
                                 works.</span>
                         </div>
@@ -81,6 +81,7 @@
                             <p class="mb-0"><span class="title-slash"></span>Web Application</p>
                             <p class="mb-0"><span class="title-slash"></span>AI Workflow</p>
                         </div>
+                        <a href="#aboutMySkills" class="hero-cta">看我能做什麼</a>
                     </div>
                 </div>
             </div>
@@ -217,7 +218,7 @@
                 <section id="aboutMySkills" class="content-section">
                     <div class="section__title-box">
                         <p class="section__title mb-0">
-                            <span class="big">M</span>Y Skills
+                            <span class="big">M</span>Y SKILLS
                         </p>
                     </div>
                     <div class="work-grid">
@@ -343,24 +344,29 @@
     </script>
 
     <script>
+        // 頁首狀態：捲動後加上底色並切換 logo
+        function updateHeaderState() {
+            const isScrolled = window.scrollY > 400;
+            const navbar = document.querySelector('.navbar__bg');
+            const logo = document.querySelector('.logo');
+
+            if (navbar) {
+                navbar.classList.toggle('is-scrolled', isScrolled);
+            }
+            if (logo) {
+                logo.src = isScrolled ? 'images/logo_blue.svg' : 'images/logo_white.svg';
+            }
+        }
+
         // Scroll Event
         window.addEventListener('scroll', function () {
             const currectTop = window.scrollY;
             const isScrolled = currectTop > 400;
-            const logo = document.querySelector('.logo');
-            const linkIcons = document.querySelectorAll('.link-icon');
             const backToTop = document.querySelector('.backtotop__container');
             const aboutMeBoxLeft = document.querySelector('.aboutMe__box-left');
             const aboutMeBoxRight = document.querySelector('.aboutMe__box-right');
 
-            // icon color
-            linkIcons.forEach(linkIcon => {
-                linkIcon.style.color = isScrolled ? '#03579E' : '#ffffff';
-            });
-            // logo color
-            if (logo) {
-                logo.src = isScrolled ? 'images/logo_blue.svg' : 'images/logo_white.svg';
-            }
+            updateHeaderState();
 
             // back to top button
             backToTop.style.display = isScrolled ? 'block' : 'none';
