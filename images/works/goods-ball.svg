@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+  <title id="title">觸覺感統球示意圖</title><desc id="desc">奶油白背景上一大一小兩顆帶顆粒的觸覺球</desc>
+  <rect width="1200" height="900" fill="#f6f1ee"/><circle cx="980" cy="150" r="250" fill="#fbf4f0"/>
+  <circle cx="500" cy="470" r="220" fill="#a2513a"/><circle cx="820" cy="580" r="120" fill="#d9a877"/>
+  <g fill="#fbf4f0"><circle cx="420" cy="380" r="18"/><circle cx="510" cy="350" r="18"/><circle cx="600" cy="400" r="18"/><circle cx="440" cy="480" r="18"/><circle cx="540" cy="460" r="18"/><circle cx="630" cy="500" r="18"/><circle cx="460" cy="580" r="18"/><circle cx="560" cy="570" r="18"/></g>
+  <g fill="#efdcd3"><circle cx="780" cy="540" r="12"/><circle cx="840" cy="530" r="12"/><circle cx="800" cy="610" r="12"/><circle cx="860" cy="600" r="12"/></g>
+</svg>

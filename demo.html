@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>作品試用｜SeiWorks</title>
+    <meta name="description" content="SeiWorks 作品的操作示範，有系統也有網站，內容都是示範資料。">
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.4.47/css/materialdesignicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;900&display=swap" rel="stylesheet">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="demo.css" />
+</head>
+
+<body>
+    <header class="bar">
+        <a href="index.html#works" class="bar__back"><span class="mdi mdi-arrow-left" aria-hidden="true"></span><img src="images/logo_blue.svg" alt="回 SeiWorks 作品"></a>
+        <nav class="bar__tabs" aria-label="選擇作品">
+            <a href="#order">食品小店</a>
+            <a href="#issue">裝修問題</a>
+            <a href="#care">居家用品</a>
+            <a href="#docs">文件產生</a>
+            <a href="#noodle">拉麵店</a>
+        </nav>
+        <button type="button" id="reset"><span class="mdi mdi-refresh" aria-hidden="true"></span> 重新開始</button>
+    </header>
+    <main id="app"></main>
+    <p class="note">版面和原系統相同，功能有簡化，名稱和內容都是示範用。你輸入的東西不會送出，重新整理就會清除。</p>
+    <p class="toast" id="status" role="status"></p>
+    <template id="n-page">
+        <div class="n">
+        <div class="top" id="n-top">
+            <picture><source media="(max-width: 900px)" srcset="images/samples/n-hero-s.webp"><img src="images/samples/n-hero.webp" width="1700" height="1000" alt="筷子從碗裡夾起熱騰騰的拉麵" class="hero"></picture>
+            <div class="menu">
+                <button class="burger" data-act="menu" aria-label="選單" aria-expanded="false"><span class="mdi mdi-menu" aria-hidden="true"></span></button>
+                <nav class="fold" aria-label="網站選單"><a href="#noodle" data-act="go" data-id="n-top">首頁</a><a href="#noodle" data-act="go" data-id="n-eat">怎麼吃</a><a href="#noodle" data-act="go" data-id="n-greet">老闆的話</a><a href="#noodle" data-act="go" data-id="n-food">菜單</a><a href="#noodle" data-act="go" data-id="n-store">店舖資訊</a><a href="#noodle" data-act="go" data-id="n-ask">第一次來</a><a href="#noodle" data-act="go" data-id="n-store" class="book">今晚營業時間</a></nav>
+            </div>
+            <div class="title">
+                <h1>深夜裡，<br>燈還亮著。</h1>
+                <div><svg viewBox="0 0 92 84" fill="none" stroke="#f0b04a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="steam"><path d="M30 30c-6-8 6-12 0-22" /><path d="M46 30c-6-8 6-14 0-26" /><path d="M62 30c-6-8 6-12 0-22" /></g><path d="M6 42h80c0 18-12 30-24 34H30C18 72 6 60 6 42zM30 76v5h32v-5M18 52c8 6 14-4 22 2s14-4 22 2 8 0 12-2" /></svg><p>燈下拉麵</p></div>
+            </div>
+        </div>
+        <div>
+            <div class="lead"><p class="tate">忙完一天，<br>先吃碗熱的再回家</p></div>
+            <div class="bowl"><p>湯頭每天下午開始熬，<br>熬到太陽下山才開店。<br>麵煮得稍微硬一點，<br>讓你慢慢吃也不會軟掉。<br>吃完身體暖了，路也近了。</p><img src="images/samples/n-bowl.webp" width="1000" height="980" alt="從上面看的一碗拉麵，有蛋、青菜和玉米"></div>
+            <h2 class="hand">一碗麵裡放了什麼</h2>
+            <section class="wide" aria-label="招牌濃湯拉麵"><div><h3 class="tag">招牌濃湯拉麵</h3><p>雞骨和蔬菜一起熬，喝起來濃，喝完不膩。<br>每晚只煮六十碗，賣完就關燈。</p></div></section>
+            <ul class="stuff in">
+                <li><img src="images/samples/n-soup.webp" width="800" height="520" alt="冒著熱氣的湯麵"><div><h3 class="tag">湯</h3><p>小火熬六小時，中間一直撈掉浮沫。</p></div></li>
+                <li><img src="images/samples/n-noodle.webp" width="800" height="520" alt="黑盤上的捲麵"><div><h3 class="tag">麵</h3><p>中粗捲麵，容易帶起湯汁。</p></div></li>
+                <li><img src="images/samples/n-egg.webp" width="800" height="520" alt="切開的溏心蛋"><div><h3 class="tag">溏心蛋</h3><p>前一晚泡進醬汁，切開還會流心。</p></div></li>
+                <li><img src="images/samples/n-leek.webp" width="800" height="520" alt="正在切青蔬的雙手"><div><h3 class="tag">青蔬</h3><p>點餐之後才切，香氣還在。</p></div></li>
+            </ul>
+            <section class="eat" id="n-eat">
+                <h2>燈下拉麵<br>　怎麼吃</h2>
+                <ol><li><b>一</b>先喝一口湯，暖暖胃</li><li><b>二</b>趁熱吃麵，<br>　　不用等它涼</li><li><b>三</b>吃到一半，<br>　　加點醋換個味道</li><li><b>四</b>剩下的湯，<br>　　加一球飯剛剛好</li></ol>
+                <svg viewBox="0 0 210 130" fill="none" stroke="#b98a4a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 58h150c0 32-22 54-46 62H76C52 112 30 90 30 58zM76 120v8h58v-8M118 58l64-46M130 58l66-38M54 72c14 8 26-6 40 2s26-6 40 2 16 0 22-2M70 46c-8-12 8-16 0-30M92 46c-8-12 8-20 0-36" /></svg>
+            </section>
+            <section class="kraft" id="n-greet">
+                <div class="in">
+                    <h2 class="tate">老闆的話</h2><span class="en">Greeting</span>
+                    <div class="greet"><img src="images/samples/n-hands.webp" width="800" height="640" alt="老闆在砧板上切菜"><div><svg viewBox="0 0 210 120" aria-hidden="true"><path d="M20 34h170l-12-20H32z" fill="#a53c1b" /><path d="M28 34h26v22H28zM62 34h26v22H62zM96 34h26v22H96zM130 34h26v22h-26z" fill="#2a211b" /><path d="M24 74h162v26H24z" fill="#c08a4e" /><g stroke="#2a211b" stroke-width="3"><path d="M30 34v66M180 34v66M24 74h162" /></g><circle cx="54" cy="106" r="11" fill="none" stroke="#2a211b" stroke-width="4" /><circle cx="156" cy="106" r="11" fill="none" stroke="#2a211b" stroke-width="4" /><path d="M170 40c8 0 10 6 10 12s-2 12-10 12-10-6-10-12 2-12 10-12z" fill="#f0b04a" /></svg><p>我以前開夜班公車，<br>下班的時候，路上的店都關了。<br>後來就想，那我自己開一間好了。<br>吧檯八個位子，一個人來也很自在。</p><b>燈下拉麵 老闆</b></div></div>
+                </div>
+            </section>
+            <section class="dark" id="n-food">
+                <div class="in food">
+                    <h2 class="tate">菜單</h2><span class="en">Menu</span>
+                    <img src="images/samples/n-m0.webp" width="1200" height="560" alt="黑碗裡的濃湯拉麵" loading="lazy">
+                    <div class="thumbs"><img src="images/samples/n-m1.webp" width="520" height="420" alt="鹽味拉麵和叉燒" loading="lazy"><img src="images/samples/n-m2.webp" width="520" height="420" alt="辣味拉麵" loading="lazy"><img src="images/samples/n-m3.webp" width="520" height="420" alt="鮮蝦拉麵" loading="lazy"></div>
+                    <h3 class="hand">拉麵</h3>
+                    <div class="sets"><p>鹽味拉麵<small><b>850 円</b></small></p><p>辣味拉麵<small><b>950 円</b></small></p><p>鮮蝦拉麵<small><b>1,100 円</b></small></p></div>
+                    <h3 class="hand">加料</h3>
+                    <div class="sets"><p>溏心蛋<small><b>120 円</b></small></p><p>叉燒兩片<small><b>250 円</b></small></p><p>一球飯<small><b>100 円</b></small></p></div>
+                    <h3 class="hand">小點</h3>
+                    <div class="notice"><p>蒸餃每天手包，一晚二十份。</p></div>
+                    <div class="sets"><p>蒸餃六顆<small><b>420 円</b></small></p><p>炒麵<small><b>780 円</b></small></p><p>涼拌青菜<small><b>300 円</b></small></p></div>
+                    <img src="images/samples/n-m4.webp" width="960" height="546" alt="蒸籠裡的蒸餃" class="mid" loading="lazy">
+                </div>
+            </section>
+            <section class="kraft" style="margin-top:0">
+                <div class="in">
+                    <h2 class="tate">店裡的樣子</h2><span class="en">Inside</span>
+                    <div class="rooms"><img src="images/samples/n-i1.webp" width="420" height="496" alt="掛著燈籠的夜晚小巷" loading="lazy"><img src="images/samples/n-i2.webp" width="420" height="496" alt="冒著熱氣的湯碗" loading="lazy"><img src="images/samples/n-i3.webp" width="420" height="496" alt="木盤上的炒麵" loading="lazy"></div>
+                    <button class="btn" data-act="na" data-id="店裡的照片">看更多照片</button>
+                </div>
+            </section>
+            <section class="dark" id="n-store">
+                <div class="in">
+                    <h2 class="tate">店舖資訊</h2><span class="en">Shop</span>
+                    <div class="shop"><h3>燈下拉麵</h3>
+                        <svg viewBox="0 0 444 282" role="img" aria-label="夜裡亮著燈的拉麵店插畫"><path fill="#14100e" d="M0 0h444v282H0z" /><path fill="#3a2a20" d="M60 60h324v222H60z" /><path fill="#a53c1b" d="M44 60h356l-20-32H64z" /><path fill="#ffd98c" d="M84 118h190v110H84z" /><path fill="#5a3f2c" d="M84 190h190v38H84z" /><path fill="#14100e" d="M296 118h66v164h-66z" /><path fill="#ffd98c" d="M304 126h50v70h-50z" /><g fill="#a53c1b"><path d="M84 92h44v44H84zM132 92h44v44h-44zM180 92h44v44h-44zM228 92h46v44h-46z" /></g><g fill="#fbf3e4" font-family="Noto Serif TC, serif" font-weight="900" font-size="26" text-anchor="middle"><text x="106" y="124">燈</text><text x="154" y="124">下</text><text x="202" y="124">拉</text><text x="251" y="124">麵</text></g><g fill="#2a211b"><circle cx="124" cy="172" r="12" /><path d="M106 204c0-14 8-22 18-22s18 8 18 22z" /><circle cx="214" cy="172" r="12" /><path d="M196 204c0-14 8-22 18-22s18 8 18 22z" /></g><path fill="#f0b04a" d="M28 96c14 0 20 12 20 26s-6 26-20 26S8 136 8 122s6-26 20-26z" /><path fill="#0d0a09" d="M0 270h444v12H0z" /></svg>
+                        <div><dl class="info"><dt>營業時間</dt><dd>18:00–02:00（賣完提早關燈）</dd><dt>位子</dt><dd>吧檯八席</dd><dt>地址</dt><dd>示範市鐵橋東路（範例地址）</dd><dt>交通</dt><dd>末班公車站旁邊</dd><dt>公休</dt><dd>星期三</dd></dl><button class="map" data-act="na" data-id="開啟地圖">開啟地圖 <span class="mdi mdi-open-in-new" aria-hidden="true"></span></button></div>
+                    </div>
+                    <h2 class="big" id="n-ask">第一次來？</h2>
+                    <div class="ask"><div><h3>要排隊嗎？</h3><p>八點前後人最多。十點以後來，通常可以直接坐下。</p></div><div><h3>可以帶小孩嗎？</h3><p>可以，有小碗和小叉子。吧檯椅比較高，要請你扶一下。</p></div><div><h3>可以外帶嗎？</h3><p>可以，湯和麵會分開裝，回家加熱就能吃。</p></div></div>
+                    <h2 class="big">找夥伴</h2>
+                    <p class="center">想學煮麵，或晚上有空的人，歡迎來聊聊。</p>
+                    <button class="btn" data-act="na" data-id="應徵表單">我想應徵</button>
+                </div>
+            </section>
+        </div>
+        <footer><div class="in"><p class="mark">燈下拉麵</p><ul><li><a href="#noodle" data-act="go" data-id="n-eat">怎麼吃</a></li><li><a href="#noodle" data-act="go" data-id="n-greet">老闆的話</a></li><li><a href="#noodle" data-act="go" data-id="n-food">菜單</a></li><li><a href="#noodle" data-act="go" data-id="n-store">店舖資訊</a></li></ul><button class="btn" data-act="na" data-id="店家社群">看今天的消息</button></div></footer>
+        </div>
+    </template>
+    <script src="demo.js"></script>
+</body>
+
+</html>
